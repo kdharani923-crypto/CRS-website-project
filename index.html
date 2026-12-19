@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlcottCRM — Customer Relationship Management | Data Alcott Systems</title>
+  <meta name="description" content="Modern Customer Relationship Management (CRM) web application for Internship Task WD-CRM-001 at Data Alcott Systems." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/print.css" media="print" />
+</head>
+<body>
+  <!-- ==================== AUTH SCREEN (LOGIN / REGISTER) ==================== -->
+  <div id="authScreen" class="auth-screen hidden">
+    <div class="auth-container">
+      <div class="auth-brand-panel">
+        <div class="auth-brand-logo">
+          <div class="brand-icon"><i class="fa-solid fa-layer-group"></i></div>
+          <div>
+            <h1>AlcottCRM</h1>
+            <span>Data Alcott Systems</span>
+          </div>
+        </div>
+        <p class="auth-brand-desc">
+          A complete Customer Relationship Management workspace built to track customers, nurture sales leads, log interactions, and monitor business growth.
+        </p>
+
+        <div class="auth-security-notice">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <div>
+            <strong>Simulated Authentication Notice</strong>
+            <p>This internship project (<code>WD-CRM-001</code>) simulates login and role-based access in browser <code>LocalStorage</code>. Do not enter real passwords; this is not secure production authentication.</p>
+          </div>
+        </div>
+
+        <div class="demo-credentials-box">
+          <h3><i class="fa-solid fa-key"></i> Demo Login Credentials</h3>
+          <p class="demo-hint">Click any role below to auto-fill credentials:</p>
+          <div class="demo-cred-list">
+            <button type="button" class="demo-cred-item" data-email="admin@alcott.com" data-password="admin123">
+              <div class="demo-cred-role"><span class="badge badge-indigo">Admin</span> Full Access</div>
+              <div class="demo-cred-meta"><code>admin@alcott.com</code> / <code>admin123</code></div>
+            </button>
+            <button type="button" class="demo-cred-item" data-email="manager@alcott.com" data-password="manager123">
+              <div class="demo-cred-role"><span class="badge badge-success">Manager</span> Team &amp; Reports</div>
+              <div class="demo-cred-meta"><code>manager@alcott.com</code> / <code>manager123</code></div>
+            </button>
+            <button type="button" class="demo-cred-item" data-email="agent@alcott.com" data-password="agent123">
+              <div class="demo-cred-role"><span class="badge badge-warning">Agent</span> Standard CRM</div>
+              <div class="demo-cred-meta"><code>agent@alcott.com</code> / <code>agent123</code></div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-form-panel">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Sign In</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">Create Account</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form" novalidate>
+          <h2>Welcome back</h2>
+          <p class="auth-subtitle">Sign in to access your CRM workspace</p>
+
+          <div id="loginError" class="form-alert error hidden"></div>
+
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <div class="input-icon-wrap">
+              <i class="fa-regular fa-envelope"></i>
+              <input type="email" id="loginEmail" placeholder="admin@alcott.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="loginPassword" placeholder="Enter your password" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In to Workspace
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="auth-form hidden" novalidate>
+          <h2>Create an Account</h2>
+          <p class="auth-subtitle">Register a simulated CRM user account</p>
+
+          <div id="registerError" class="form-alert error hidden"></div>
+
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <div class="input-icon-wrap">
+              <i class="fa-regular fa-user"></i>
+              <input type="text" id="regName" placeholder="e.g. Priya Sharma" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regEmail">Work Email</label>
+            <div class="input-icon-wrap">
+              <i class="fa-regular fa-envelope"></i>
+              <input type="email" id="regEmail" placeholder="priya@alcott.com" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regRole">Role</label>
+              <select id="regRole" required>
+                <option value="Agent">Agent</option>
+                <option value="Manager">Manager</option>
+                <option value="Admin">Admin</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Password</label>
+              <input type="password" id="regPassword" placeholder="Min. 6 characters" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            <i class="fa-solid fa-user-plus"></i> Register &amp; Sign In
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon"><i class="fa-solid fa-layer-group"></i></div>
+          <div class="brand-text">
+            <span class="brand-name">AlcottCRM</span>
+            <span class="brand-sub">Data Alcott Systems</span>
+          </div>
+        </div>
+        <button type="button" id="sidebarCollapseBtn" class="icon-btn sidebar-collapse-btn" title="Collapse sidebar">
+          <i class="fa-solid fa-angles-left"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Workspace</div>
+        <button type="button" class="nav-item active" data-view="dashboard">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-view="customers">
+          <i class="fa-solid fa-users"></i>
+          <span>Customers</span>
+          <span class="nav-count" id="navCustomerCount">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="leads">
+          <i class="fa-solid fa-bullseye"></i>
+          <span>Sales Leads</span>
+          <span class="nav-count" id="navLeadCount">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="interactions">
+          <i class="fa-solid fa-comments"></i>
+          <span>Interactions</span>
+          <span class="nav-count" id="navInteractionCount">0</span>
+        </button>
+
+        <div class="nav-section-label">Analytics &amp; System</div>
+        <button type="button" class="nav-item" data-view="reports">
+          <i class="fa-solid fa-file-lines"></i>
+          <span>Reports</span>
+        </button>
+        <button type="button" class="nav-item" data-view="profile">
+          <i class="fa-solid fa-id-badge"></i>
+          <span>Profile &amp; Team</span>
+        </button>
+        <button type="button" class="nav-item" data-view="settings">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card" id="sidebarUserCard">
+          <div class="user-avatar" id="sidebarAvatar">AD</div>
+          <div class="user-info">
+            <div class="user-name" id="sidebarUserName">Admin User</div>
+            <div class="user-role" id="sidebarUserRole">Admin</div>
+          </div>
+        </div>
+        <button type="button" id="logoutBtn" class="btn btn-outline-danger btn-sm btn-block">
+          <i class="fa-solid fa-right-from-bracket"></i> <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="main-wrapper">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="page-heading">
+            <h1 id="pageTitle">Dashboard</h1>
+            <p id="pageSubtitle">Business overview and live CRM metrics</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="globalSearchInput" placeholder="Quick search customers or leads..." />
+          </div>
+
+          <button type="button" id="themeToggleBtn" class="icon-btn" title="Toggle Dark/Light Theme">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+
+          <button type="button" class="user-pill" id="topbarProfileBtn" title="View Profile">
+            <span class="user-avatar-sm" id="topbarAvatar">AD</span>
+            <span class="user-pill-text">
+              <strong id="topbarUserName">Admin</strong>
+              <small id="topbarUserRole" class="role-badge">Admin</small>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Print Header (Visible only when printing) -->
+      <div class="print-header">
+        <div>
+          <h2>Data Alcott Systems — AlcottCRM Report</h2>
+          <p id="printMetaText">Generated Report</p>
+        </div>
+        <div class="print-task-tag">Task ID: WD-CRM-001</div>
+      </div>
+
+      <!-- Dynamic Views Container -->
+      <main class="main-content">
+
+        <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+        <section id="view-dashboard" class="view-section active">
+          <div class="kpi-grid" id="dashboardKpis">
+            <!-- Populated by dashboard.js -->
+          </div>
+
+          <div class="dashboard-charts-grid">
+            <div class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h3>Customer Growth</h3>
+                  <p class="card-subtitle">Monthly customer acquisition from stored records</p>
+                </div>
+                <span class="badge badge-indigo">6 Months</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="customerGrowthChart"></canvas>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h3>Lead Status Distribution</h3>
+                  <p class="card-subtitle">Current pipeline breakdown across stages</p>
+                </div>
+                <span class="badge badge-neutral" id="leadTotalBadge">0 Leads</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="leadStatusChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-bottom-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Activity Summary</h3>
+                  <p class="card-subtitle">Logged customer touchpoints by channel</p>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary" data-nav="interactions">
+                  View All <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+              <div id="activitySummaryContainer" class="activity-summary-list">
+                <!-- Populated by dashboard.js -->
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Recent Customer Activities</h3>
+                  <p class="card-subtitle">Latest calls, emails, and meetings</p>
+                </div>
+                <button type="button" class="btn btn-sm btn-primary" id="dashAddInteractionBtn">
+                  <i class="fa-solid fa-plus"></i> Log Activity
+                </button>
+              </div>
+              <div id="recentActivitiesList" class="recent-activities-list">
+                <!-- Populated by dashboard.js -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: CUSTOMERS ==================== -->
+        <section id="view-customers" class="view-section">
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <div class="search-box">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="search" id="customerSearchInput" placeholder="Search name, email, phone, company..." />
+                </div>
+                <select id="customerStatusFilter" aria-label="Filter by status">
+                  <option value="all">All Statuses</option>
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+                <select id="customerSortSelect" aria-label="Sort customers">
+                  <option value="newest">Newest First</option>
+                  <option value="oldest">Oldest First</option>
+                  <option value="name_asc">Name (A–Z)</option>
+                  <option value="name_desc">Name (Z–A)</option>
+                  <option value="company_asc">Company (A–Z)</option>
+                </select>
+              </div>
+              <div class="toolbar-actions">
+                <button type="button" class="btn btn-primary" id="addCustomerBtn">
+                  <i class="fa-solid fa-user-plus"></i> Add Customer
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table" id="customersTable">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Contact</th>
+                    <th>Company</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="customersTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="table-footer" id="customersPagination">
+              <!-- Pagination populated by customers.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: CUSTOMER DETAIL ==================== -->
+        <section id="view-customer-detail" class="view-section">
+          <div class="detail-backbar">
+            <button type="button" class="btn btn-secondary btn-sm" id="backToCustomersBtn">
+              <i class="fa-solid fa-arrow-left"></i> Back to Customers
+            </button>
+            <div class="detail-actions" id="customerDetailActions">
+              <!-- Populated by customers.js -->
+            </div>
+          </div>
+
+          <div class="detail-grid">
+            <div class="card detail-profile-card" id="customerDetailProfile">
+              <!-- Populated by customers.js -->
+            </div>
+
+            <div class="card detail-timeline-card">
+              <div class="card-header">
+                <div>
+                  <h3>Interaction History</h3>
+                  <p class="card-subtitle">Chronological record of calls, emails, and meetings</p>
+                </div>
+                <div class="row-actions" style="gap: 8px;">
+                  <button type="button" class="btn btn-sm btn-secondary" id="detailSimulateEmailBtn">
+                    <i class="fa-regular fa-paper-plane"></i> Send Email
+                  </button>
+                  <button type="button" class="btn btn-sm btn-primary" id="detailAddInteractionBtn">
+                    <i class="fa-solid fa-plus"></i> Add Interaction
+                  </button>
+                </div>
+              </div>
+              <div id="customerDetailTimeline" class="timeline-list">
+                <!-- Populated by customers.js -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: INTERACTIONS ==================== -->
+        <section id="view-interactions" class="view-section">
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <div class="search-box">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="search" id="interactionSearchInput" placeholder="Search notes or customer..." />
+                </div>
+                <div class="filter-pills" id="interactionTypePills">
+                  <button type="button" class="pill active" data-type="all">All</button>
+                  <button type="button" class="pill" data-type="Call"><i class="fa-solid fa-phone"></i> Calls</button>
+                  <button type="button" class="pill" data-type="Email"><i class="fa-solid fa-envelope"></i> Emails</button>
+                  <button type="button" class="pill" data-type="Meeting"><i class="fa-solid fa-handshake"></i> Meetings</button>
+                </div>
+              </div>
+              <div class="toolbar-actions">
+                <button type="button" class="btn btn-secondary" id="openEmailSimBtn">
+                  <i class="fa-regular fa-paper-plane"></i> Simulate Email
+                </button>
+                <button type="button" class="btn btn-primary" id="addInteractionBtn">
+                  <i class="fa-solid fa-plus"></i> Log Interaction
+                </button>
+              </div>
+            </div>
+
+            <div id="interactionsTimeline" class="timeline-list padded-timeline">
+              <!-- Populated by interactions.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: SALES LEADS ==================== -->
+        <section id="view-leads" class="view-section">
+          <div class="lead-stage-strip" id="leadStageStrip">
+            <!-- Populated by leads.js -->
+          </div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <div class="search-box">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="search" id="leadSearchInput" placeholder="Search lead name, email, company..." />
+                </div>
+                <select id="leadStatusFilter" aria-label="Filter leads by status">
+                  <option value="all">All Statuses</option>
+                  <option value="New">New</option>
+                  <option value="Contacted">Contacted</option>
+                  <option value="Qualified">Qualified</option>
+                  <option value="Converted">Converted</option>
+                  <option value="Lost">Lost</option>
+                </select>
+                <select id="leadSourceFilter" aria-label="Filter leads by source">
+                  <option value="all">All Sources</option>
+                  <option value="Website">Website</option>
+                  <option value="Referral">Referral</option>
+                  <option value="Social Media">Social Media</option>
+                  <option value="Cold Call">Cold Call</option>
+                  <option value="Event">Event</option>
+                  <option value="Partner">Partner</option>
+                </select>
+              </div>
+              <div class="toolbar-actions">
+                <button type="button" class="btn btn-primary" id="addLeadBtn">
+                  <i class="fa-solid fa-plus"></i> Add Lead
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table" id="leadsTable">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Lead</th>
+                    <th>Company</th>
+                    <th>Source</th>
+                    <th>Value</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="leadsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 6: REPORTS ==================== -->
+        <section id="view-reports" class="view-section">
+          <div class="card report-controls-card no-print">
+            <div class="report-controls">
+              <div class="date-filter-group">
+                <div class="form-group inline">
+                  <label for="reportStartDate">From</label>
+                  <input type="date" id="reportStartDate" />
+                </div>
+                <div class="form-group inline">
+                  <label for="reportEndDate">To</label>
+                  <input type="date" id="reportEndDate" />
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="reportResetDateBtn">All Time</button>
+              </div>
+
+              <div class="report-export-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="exportCustomersCsvBtn">
+                  <i class="fa-solid fa-file-csv"></i> Export Customers CSV
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="exportLeadsCsvBtn">
+                  <i class="fa-solid fa-file-csv"></i> Export Leads CSV
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" id="printReportBtn">
+                  <i class="fa-solid fa-print"></i> Print Report
+                </button>
+              </div>
+            </div>
+
+            <div class="report-tabs" id="reportTabs">
+              <button type="button" class="report-tab active" data-report="customer-summary">Customer Summary</button>
+              <button type="button" class="report-tab" data-report="active-inactive">Active vs Inactive</button>
+              <button type="button" class="report-tab" data-report="lead-status">Lead Status</button>
+              <button type="button" class="report-tab" data-report="converted-leads">Converted Leads</button>
+              <button type="button" class="report-tab" data-report="activity-report">Activity Report</button>
+            </div>
+          </div>
+
+          <div class="card report-output-card" id="reportOutputContainer">
+            <!-- Populated by reports.js -->
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 7: PROFILE & TEAM ==================== -->
+        <section id="view-profile" class="view-section">
+          <div class="profile-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>My Profile</h3>
+                  <p class="card-subtitle">Manage your simulated account details</p>
+                </div>
+                <span id="profileRoleBadge" class="badge badge-indigo">Admin</span>
+              </div>
+
+              <div class="form-alert warning mb-16">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>Authentication and user roles are simulated locally in <code>LocalStorage</code> for demonstration purposes.</span>
+              </div>
+
+              <form id="profileForm" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="profName">Full Name</label>
+                    <input type="text" id="profName" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="profEmail">Email Address</label>
+                    <input type="email" id="profEmail" required />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="profTitle">Job Title</label>
+                    <input type="text" id="profTitle" placeholder="e.g. Sales Operations Lead" />
+                  </div>
+                  <div class="form-group">
+                    <label for="profPassword">Password (Simulated)</label>
+                    <input type="password" id="profPassword" placeholder="Leave blank to keep current" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  <i class="fa-solid fa-floppy-disk"></i> Save Profile Changes
+                </button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Role Permissions Matrix</h3>
+                  <p class="card-subtitle">Interface capabilities by simulated role</p>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table compact-table">
+                  <thead>
+                    <tr>
+                      <th>Capability</th>
+                      <th>Admin</th>
+                      <th>Manager</th>
+                      <th>Agent</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>View Dashboard, Customers, Leads</td>
+                      <td><i class="fa-solid fa-check text-success"></i></td>
+                      <td><i class="fa-solid fa-check text-success"></i></td>
+                      <td><i class="fa-solid fa-check text-success"></i></td>
+                    </tr>
+                    <tr>
+                      <td>Add &amp; Edit Records / Log Activities</td>
+                      <td><i class="fa-solid fa-check text-success"></i></td>
+                      <td><i class="fa-solid fa-check text-success"></i></td>
+                      <td><i class="fa-solid fa-check text-success"></i></td>
+                    </tr>
+                    <tr>
+                      <td>Convert Qualified Leads</td>
+                      <td><i class="fa-solid fa-check text-success"></i></td>
+                      <td><i class="fa-solid fa-check text-success"></i></td>
+                      <td><i class="fa-solid fa-check text-success"></i></td>
+                    </tr>
+                    <tr>
+                      <td>Delete Customers, Leads, Interactions</td>
+                      <td><i class="fa-solid fa-check text-success"></i></td>
+                      <td><i class="fa-solid fa-check text-success"></i></td>
+                      <td><i class="fa-solid fa-xmark text-danger"></i></td>
+                    </tr>
+                    <tr>
+                      <td>Export CSV Reports</td>
+                      <td><i class="fa-solid fa-check text-success"></i></td>
+                      <td><i class="fa-solid fa-check text-success"></i></td>
+                      <td><i class="fa-solid fa-xmark text-danger"></i></td>
+                    </tr>
+                    <tr>
+                      <td>Manage Users &amp; Clear Demo Data</td>
+                      <td><i class="fa-solid fa-check text-success"></i></td>
+                      <td><i class="fa-solid fa-xmark text-danger"></i></td>
+                      <td><i class="fa-solid fa-xmark text-danger"></i></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mt-20" id="teamManagementCard">
+            <div class="card-header">
+              <div>
+                <h3>Registered Users (Simulated Directory)</h3>
+                <p class="card-subtitle">Admins can switch user roles or remove accounts</p>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Email</th>
+                    <th>Title</th>
+                    <th>Role</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 8: SETTINGS ==================== -->
+        <section id="view-settings" class="view-section">
+          <div class="settings-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Appearance &amp; Theme</h3>
+                  <p class="card-subtitle">Your theme preference is saved automatically in LocalStorage</p>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Interface Theme</strong>
+                  <p class="text-muted">Switch between crisp Light Mode and comfortable Dark Mode</p>
+                </div>
+                <div class="theme-switcher">
+                  <button type="button" class="btn btn-sm" id="lightModeBtn">
+                    <i class="fa-solid fa-sun"></i> Light
+                  </button>
+                  <button type="button" class="btn btn-sm" id="darkModeBtn">
+                    <i class="fa-solid fa-moon"></i> Dark
+                  </button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Profile Preferences</strong>
+                  <p class="text-muted">Update your display name, title, or simulated password</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" data-nav="profile">
+                  <i class="fa-solid fa-user-pen"></i> Edit Profile
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Application Information</h3>
+                  <p class="card-subtitle">Internship project metadata and local storage status</p>
+                </div>
+              </div>
+              <div class="app-info-list">
+                <div class="info-item"><span>Application</span><strong>AlcottCRM</strong></div>
+                <div class="info-item"><span>Organization</span><strong>Data Alcott Systems</strong></div>
+                <div class="info-item"><span>Internship Task</span><strong>WD-CRM-001</strong></div>
+                <div class="info-item"><span>Architecture</span><strong>HTML5, CSS3, Vanilla JS, Chart.js</strong></div>
+                <div class="info-item"><span>Persistence</span><strong>Browser LocalStorage (Zero Backend)</strong></div>
+                <div class="info-item"><span>Stored Records</span><strong id="storageRecordSummary">0 records</strong></div>
+              </div>
+            </div>
+
+            <div class="card danger-zone-card">
+              <div class="card-header">
+                <div>
+                  <h3>Data Management</h3>
+                  <p class="card-subtitle">Reset or clear stored CRM records</p>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Export Backup (JSON)</strong>
+                  <p class="text-muted">Download all customers, leads, and interactions as a portable JSON file</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="exportJsonBtn">
+                  <i class="fa-solid fa-download"></i> Export JSON
+                </button>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Import Backup (JSON)</strong>
+                  <p class="text-muted">Restore customers, leads, and interactions from a previously exported JSON file</p>
+                </div>
+                <div>
+                  <input type="file" id="importJsonInput" accept="application/json,.json" class="hidden" />
+                  <button type="button" class="btn btn-secondary btn-sm" id="importJsonBtn">
+                    <i class="fa-solid fa-upload"></i> Import JSON
+                  </button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Restore Demo Dataset</strong>
+                  <p class="text-muted">Populate sample customers, leads, and interactions for presentation</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="restoreDemoBtn">
+                  <i class="fa-solid fa-rotate-left"></i> Restore Demo Data
+                </button>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Clear All Demo Data</strong>
+                  <p class="text-muted">Permanently removes customers, leads, and interactions from LocalStorage</p>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm" id="clearDataBtn">
+                  <i class="fa-solid fa-trash"></i> Clear Data
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== REUSABLE MODALS ==================== -->
+  <!-- Customer Add/Edit Modal -->
+  <div id="customerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="customerModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="customerModalTitle">Add Customer</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="customerModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="customerForm" class="modal-body" novalidate>
+        <input type="hidden" id="custIdInput" />
+        <div id="customerFormError" class="form-alert error hidden"></div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="custNameInput">Full Name <span class="req">*</span></label>
+            <input type="text" id="custNameInput" placeholder="e.g. Aarav Mehta" required />
+          </div>
+          <div class="form-group">
+            <label for="custCompanyInput">Company <span class="req">*</span></label>
+            <input type="text" id="custCompanyInput" placeholder="e.g. Nexora Tech Pvt Ltd" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="custEmailInput">Email Address <span class="req">*</span></label>
+            <input type="email" id="custEmailInput" placeholder="aarav@nexora.io" required />
+          </div>
+          <div class="form-group">
+            <label for="custPhoneInput">Phone Number <span class="req">*</span></label>
+            <input type="tel" id="custPhoneInput" placeholder="+91 98765 43210" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="custStatusInput">Status <span class="req">*</span></label>
+          <select id="custStatusInput" required>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="custNotesInput">Notes</label>
+          <textarea id="custNotesInput" rows="3" placeholder="Account preferences, key stakeholders, contract details..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="customerModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveCustomerBtn">Save Customer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lead Add/Edit Modal -->
+  <div id="leadModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="leadModalTitle">Add Sales Lead</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="leadModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="leadForm" class="modal-body" novalidate>
+        <input type="hidden" id="leadIdInput" />
+        <div id="leadFormError" class="form-alert error hidden"></div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="leadNameInput">Lead Name <span class="req">*</span></label>
+            <input type="text" id="leadNameInput" placeholder="e.g. Sophia Lin" required />
+          </div>
+          <div class="form-group">
+            <label for="leadCompanyInput">Company <span class="req">*</span></label>
+            <input type="text" id="leadCompanyInput" placeholder="e.g. Vertex Cloud" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="leadEmailInput">Email Address <span class="req">*</span></label>
+            <input type="email" id="leadEmailInput" placeholder="sophia@vertexcloud.com" required />
+          </div>
+          <div class="form-group">
+            <label for="leadPhoneInput">Phone Number <span class="req">*</span></label>
+            <input type="tel" id="leadPhoneInput" placeholder="+1 415 555 0198" required />
+          </div>
+        </div>
+
+        <div class="form-row three-col">
+          <div class="form-group">
+            <label for="leadSourceInput">Source <span class="req">*</span></label>
+            <select id="leadSourceInput" required>
+              <option value="Website">Website</option>
+              <option value="Referral">Referral</option>
+              <option value="Social Media">Social Media</option>
+              <option value="Cold Call">Cold Call</option>
+              <option value="Event">Event</option>
+              <option value="Partner">Partner</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="leadStatusInput">Status <span class="req">*</span></label>
+            <select id="leadStatusInput" required>
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Qualified">Qualified</option>
+              <option value="Converted">Converted</option>
+              <option value="Lost">Lost</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="leadValueInput">Deal Value ($) <span class="req">*</span></label>
+            <input type="number" id="leadValueInput" min="0" step="100" placeholder="5000" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="leadNotesInput">Notes</label>
+          <textarea id="leadNotesInput" rows="3" placeholder="Discovery details, timeline, requirements..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="leadModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveLeadBtn">Save Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Interaction Add/Edit Modal -->
+  <div id="interactionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="interactionModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="interactionModalTitle">Log Customer Interaction</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="interactionModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="interactionForm" class="modal-body" novalidate>
+        <input type="hidden" id="intIdInput" />
+        <div id="interactionFormError" class="form-alert error hidden"></div>
+
+        <div class="form-group">
+          <label for="intCustomerInput">Customer <span class="req">*</span></label>
+          <select id="intCustomerInput" required></select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="intTypeInput">Interaction Type <span class="req">*</span></label>
+            <select id="intTypeInput" required>
+              <option value="Call">Phone Call</option>
+              <option value="Email">Email</option>
+              <option value="Meeting">Meeting</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="intDateInput">Date &amp; Time <span class="req">*</span></label>
+            <input type="datetime-local" id="intDateInput" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="intDescInput">Description / Summary <span class="req">*</span></label>
+          <textarea id="intDescInput" rows="4" placeholder="Summarize what was discussed and any follow-up actions..." required></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="interactionModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveInteractionBtn">Save Interaction</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Simulated Email Composer Modal -->
+  <div id="emailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="emailModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="emailModalTitle"><i class="fa-regular fa-paper-plane"></i> Simulate Email</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="emailModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="emailForm" class="modal-body" novalidate>
+        <div id="emailFormError" class="form-alert error hidden"></div>
+        <div class="form-alert warning mb-16">
+          <i class="fa-solid fa-circle-info"></i>
+          <span>Simulated email sending — no real email leaves your browser. Sending logs an <strong>Email</strong> record in the customer's interaction timeline.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="emailCustomerInput">Recipient Customer <span class="req">*</span></label>
+          <select id="emailCustomerInput" required></select>
+        </div>
+
+        <div class="form-group">
+          <label for="emailToInput">To Address</label>
+          <input type="email" id="emailToInput" readonly placeholder="Select a customer above" />
+        </div>
+
+        <div class="form-group">
+          <label for="emailSubjectInput">Subject <span class="req">*</span></label>
+          <input type="text" id="emailSubjectInput" placeholder="e.g. Follow-up on Q1 Proposal" required />
+        </div>
+
+        <div class="form-group">
+          <label for="emailBodyInput">Message <span class="req">*</span></label>
+          <textarea id="emailBodyInput" rows="5" placeholder="Write your email message here..." required></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="emailModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-regular fa-paper-plane"></i> Send Simulated Email
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reusable Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle">Confirm Action</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="confirmModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage" class="confirm-message">Are you sure you want to proceed?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="confirmModal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmModalOkBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+  <!-- Application Scripts -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/dashboard.js"></script>
+  <script defer src="js/customers.js"></script>
+  <script defer src="js/interactions.js"></script>
+  <script defer src="js/leads.js"></script>
+  <script defer src="js/reports.js"></script>
+  <script defer src="js/settings.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

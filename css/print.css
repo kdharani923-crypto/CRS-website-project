@@ -1,0 +1,79 @@
+/* ==========================================================================
+   AlcottCRM — Print Stylesheet for Reports
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    font-size: 12px;
+  }
+
+  .sidebar,
+  .sidebar-overlay,
+  .topbar,
+  .no-print,
+  .modal-backdrop,
+  .toast-container,
+  .auth-screen {
+    display: none !important;
+  }
+
+  .main-wrapper {
+    margin-left: 0 !important;
+  }
+
+  .main-content {
+    padding: 0 !important;
+  }
+
+  .print-header {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #4F46E5;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+
+  .print-header h2 {
+    font-size: 18px;
+    color: #111827;
+  }
+
+  .print-header p {
+    font-size: 12px;
+    color: #4B5563;
+  }
+
+  .print-task-tag {
+    font-weight: 700;
+    font-size: 12px;
+    color: #4F46E5;
+  }
+
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #D1D5DB !important;
+    background: #FFFFFF !important;
+    break-inside: avoid;
+  }
+
+  .data-table th {
+    background-color: #F3F4F6 !important;
+    color: #111827 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .badge {
+    border: 1px solid #D1D5DB;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
