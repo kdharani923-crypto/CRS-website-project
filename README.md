@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AlcottCRM — Customer Relationship Management System
 
 **Internship Task ID:** `WD-CRM-001`  
@@ -105,3 +106,6 @@ Before final submission, capture and add screenshots to a `screenshots/` folder:
 7. Sales Leads Pipeline & Convert Action
 8. Reports & CSV/Print View
 9. Mobile Responsive View
+=======
+# CRS-website-project
+>>>>>>> 876942ed8196cccdb9cc906b2dc24901b08d9f4b
